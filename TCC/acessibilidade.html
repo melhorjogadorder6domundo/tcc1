@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Acessibilidade</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- LINK PARA O STYLE.CSS DO SEU SITE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
+
+<div class="page">
+
+    <h1>Recursos de Acessibilidade</h1>
+    <p class="lead">
+        Aqui você encontra ferramentas para melhorar a experiência de navegação, 
+        como aumento de fonte, alto contraste e modo para daltonismo.
+    </p>
+
+    <section id="conteudo">
+
+        <h2>Ferramentas Disponíveis</h2>
+
+        <ul>
+            <li>Aumentar tamanho da fonte</li>
+            <li>Reduzir tamanho da fonte</li>
+            <li>Alto contraste</li>
+            <li>Modo daltonismo</li>
+            <li>Resetar acessibilidade</li>
+        </ul>
+
+        <p>
+            Você também pode usar o botão de acessibilidade que aparece no 
+            canto inferior direito do site.
+        </p>
+
+    </section>
+
+</div>
+
+<!-- ================================
+     PAINEL DE ACESSIBILIDADE
+================================ -->
+<div id="accessibilityTools" class="hidden">
+    <button onclick="increaseFont()">Aumentar Fonte</button>
+    <button onclick="decreaseFont()">Diminuir Fonte</button>
+    <button onclick="toggleContrast()">Alto Contraste</button>
+    <button onclick="toggleDaltonism()">Modo Daltonismo</button>
+    <button onclick="resetAccessibility()">Resetar</button>
+</div>
+
+<button id="accessButton" onclick="toggleTools()">
+    ♿ Acessibilidade
+</button>
+
+<!-- ================================
+     JAVASCRIPT DE ACESSIBILIDADE
+================================ -->
+<script>
+let fontSize = 100;
+
+// Mostrar/Ocultar painel
+function toggleTools() {
+    document.getElementById("accessibilityTools").classList.toggle("hidden");
+}
+
+// Aumentar fonte
+function increaseFont() {
+    fontSize += 10;
+    document.body.style.fontSize = fontSize + "%";
+}
+
+// Diminuir fonte
+function decreaseFont() {
+    if (fontSize > 60) {
+        fontSize -= 10;
+        document.body.style.fontSize = fontSize + "%";
+    }
+}
+
+// Alto contraste
+function toggleContrast() {
+    document.body.classList.toggle("high-contrast");
+}
+
+// Daltonismo
+function toggleDaltonism() {
+    document.body.classList.toggle("daltonism");
+}
+
+// Reset geral
+function resetAccessibility() {
+    document.body.classList.remove("high-contrast");
+    document.body.classList.remove("daltonism");
+    document.body.style.fontSize = "100%";
+    fontSize = 100;
+}
+</script>
+
+</body>
+</html>

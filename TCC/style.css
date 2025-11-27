@@ -1,0 +1,258 @@
+:root{
+  --orange: #ff7a1a;
+  --orange-dark: #e56800;
+  --white: #ffffff;
+  --muted: #666666;
+  --bg: #fffaf5;
+  --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --gap: 18px;
+}
+
+/* Reset simples */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#000; /* letras pretas */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+.page{max-width:1100px;margin:20px auto;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:72px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--orange),var(--orange-dark));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;font-size:16px}
+.lead{margin:0;color:var(--muted);font-size:0.95rem}
+.top-controls{display:flex;gap:10px;align-items:center}
+.top-controls input[type="search"]{padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);min-width:220px}
+.top-controls select{padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.08)}
+.btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;background:transparent;font-weight:600}
+.btn:focus{outline:3px solid rgba(255,122,26,0.18)}
+.primary{background:var(--orange);color:#000}
+.secondary{background:#fff;border:1px solid rgba(0,0,0,0.08);color:#000}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap);margin-top:20px}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:260px;border:1px solid rgba(0,0,0,0.04)}
+.thumb{height:150px;background-size:cover;background-position:center;border-radius:10px}
+.card h3{margin:6px 0 0;font-size:1.05rem;color:#000}
+.kcal{margin:0;color:var(--muted);font-size:0.95rem}
+.card .primary{margin-top:auto;align-self:flex-start;padding:8px 12px;border-radius:8px}
+.backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:60}
+.modal{background:var(--white);width:calc(100% - 48px);max-width:820px;border-radius:12px;padding:18px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,0.18);max-height:90vh;overflow:auto}
+.close{position:absolute;right:12px;top:12px;background:transparent;border:none;font-size:18px;cursor:pointer;color:#000}
+.form-row{margin-bottom:12px;display:flex;flex-direction:column}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.support{position:fixed;right:18px;bottom:110px;background:var(--orange);color:#000;padding:12px;border-radius:10px;box-shadow:var(--card-shadow);max-width:240px}
+.footer{margin-top:36px;padding-top:20px;border-top:1px solid rgba(0,0,0,0.05);color:var(--muted)}
+.footer-grid{display:flex;gap:24px;flex-wrap:wrap}
+.footer-grid h4{margin:0 0 6px;color:#000}
+.footer a{color:var(--orange);text-decoration:none}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:static;left:auto;top:12px;background:var(--orange);color:#fff;padding:8px 12px;border-radius:8px;z-index:9999}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{background:#fff4e6;border:1px solid rgba(255,122,26,0.12);padding:4px 8px;border-radius:999px;color:var(--orange);font-size:0.85rem}
+.placeholder{color:var(--muted);text-align:center;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));border-radius:12px}
+
+@media (max-width:700px){
+  .top-controls{flex-wrap:wrap}
+  .logo{width:56px;height:44px}
+  .modal{width:calc(100% - 24px)}
+}
+/* Caixa de acessibilidade */
+#accessibilityTools {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    z-index: 9999;
+}
+
+#accessibilityTools.hidden {
+    display: none;
+}
+
+#accessibilityTools button {
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Botão fixo */
+#accessButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 14px 18px;
+    border-radius: 50px;
+    border: none;
+    background: #333;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    z-index: 9999;
+}
+
+/* Alto contraste */
+.high-contrast * {
+    background: black !important;
+    color: yellow !important;
+    border-color: yellow !important;
+}
+
+/* Modo daltonismo (deuteranopia simplificada) */
+.daltonism img {
+    filter: grayscale(40%) contrast(120%);
+}
+
+/* Foco visível */
+:focus {
+    outline: 3px solid #00a8ff !important;
+    border-radius: 4px;
+}
+#acessibilidadeBtn {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(230, 126, 34, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: background-color 0.3s ease;
+}
+
+#acessibilidadeBtn:hover,
+#acessibilidadeBtn:focus {
+  background-color: #d35400;
+  outline: none;
+  box-shadow: 0 0 0 3px #f39c12;
+}
+/* ---------- LOGIN / CADASTRO ---------- */
+#loginModal,
+#registerModal {
+    display: none; /* invisível por padrão */
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 16px;
+}
+
+#loginModal .modal,
+#registerModal .modal {
+    background: var(--white);
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#loginModal .close,
+#registerModal .close {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #000;
+}
+
+#loginModal h2,
+#registerModal h2 {
+    margin: 0 0 18px;
+    font-size: 1.5rem;
+    color: #000;
+    text-align: center;
+}
+
+#loginForm,
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#loginForm input,
+#registerForm input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.08);
+    font-size: 0.95rem;
+}
+
+#loginForm button,
+#registerForm button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--orange);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#loginForm button:hover,
+#registerForm button:hover,
+#loginForm button:focus,
+#registerForm button:focus {
+    background: var(--orange-dark);
+    outline: none;
+}
+
+/* Link alternativo para trocar de modal */
+.modal-switch {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.modal-switch a {
+    color: var(--orange);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.modal-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Responsivo para telas pequenas */
+@media (max-width: 480px) {
+    #loginModal .modal,
+    #registerModal .modal {
+        width: 100%;
+        padding: 16px;
+    }
+}

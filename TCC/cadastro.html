@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ké Receitas — Cadastro</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #fff7f0;
+      color: #4d2e00;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #e67e22;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.2rem;
+      font-size: 1rem;
+      border: 1.5px solid #e67e22;
+      border-radius: 6px;
+      font-family: inherit;
+      color: #4d2e00;
+    }
+
+    input:focus {
+      outline: 3px solid #f39c12;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      background-color: #e67e22;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #d35400;
+    }
+
+    .btn-back {
+      margin-top: 0.5rem;
+      background-color: #f39c12;
+      color: #4d2e00;
+    }
+
+    .btn-back:hover {
+      background-color: #d68910;
+    }
+
+    .error {
+      color: #d35400;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Cadastro</h2>
+    <div id="errorMsg" class="error">Por favor, preencha todos os campos corretamente.</div>
+    <form id="cadastroForm" novalidate>
+      <label for="nome">Nome completo:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="usuario">Usuário:</label>
+      <input type="text" id="usuario" name="usuario" required>
+
+      <label for="senha">Senha:</label>
+      <input type="password" id="senha" name="senha" required>
+
+      <button type="submit" class="btn">Cadastrar</button>
+    </form>
+    <button class="btn btn-back" onclick="window.location.href='index.html'">Voltar ao Login</button>
+  </div>
+
+  <script>
+    const form = document.getElementById('cadastroForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nome = form.nome.value.trim();
+      const email = form.email.value.trim();
+      const usuario = form.usuario.value.trim();
+      const senha = form.senha.value.trim();
+
+      if (!nome || !email || !usuario || !senha) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // Aqui você poderia enviar os dados para um backend ou salvar no localStorage
+      alert('Cadastro realizado com sucesso!\nUsuário: ' + usuario);
+      form.reset();
+      errorMsg.style.display = 'none';
+      // Redirecionar para login
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+
+</html>

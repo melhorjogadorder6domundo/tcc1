@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "Bolo de Chocolate",
+    "category": "Doces",
+    "calories": 350,
+    "ingredients": ["chocolate", "açúcar", "farinha", "ovos", "manteiga"],
+    "preparation": [
+      "Pré-aqueça o forno a 180 graus.",
+      "Misture os ingredientes secos.",
+      "Adicione os ovos e a manteiga.",
+      "Asse por 35 minutos."
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": 2,
+    "title": "Salada de Quinoa",
+    "category": "Vegetarianas",
+    "calories": 180,
+    "ingredients": ["quinoa", "tomate", "pepino", "azeite", "limão"],
+    "preparation": [
+      "Cozinhe a quinoa até ficar macia.",
+      "Misture com os vegetais picados.",
+      "Tempere com azeite e limão."
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80"
+  }
+]
